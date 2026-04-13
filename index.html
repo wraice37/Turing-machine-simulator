@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turing Machine Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-main">TURING<span class="accent">_MACHINE</span></span>
+      <span class="logo-bracket">/&gt;</span>
+    </div>
+    <p class="tagline">Web-Based Simulator · Theory of Computation</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- CONFIG PANEL -->
+  <section class="card" id="config-panel">
+    <div class="card-title"><span class="step-num">01</span> Machine Configuration</div>
+
+    <div class="config-grid">
+      <div class="field">
+        <label>Tape Input String</label>
+        <input type="text" id="tape-input" value="1011" placeholder="e.g. 1011" />
+      </div>
+      <div class="field">
+        <label>Blank Symbol</label>
+        <input type="text" id="blank-symbol" value="B" maxlength="1" />
+      </div>
+      <div class="field">
+        <label>Initial State</label>
+        <input type="text" id="initial-state" value="q0" />
+      </div>
+      <div class="field">
+        <label>Accept State(s) <span class="hint">(comma-separated)</span></label>
+        <input type="text" id="accept-states" value="qA" />
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-header">
+        <span class="rules-title">Transition Rules</span>
+        <div class="rules-btns">
+          <button class="btn-sm" id="load-example-btn">⚡ Load Example</button>
+          <button class="btn-sm primary" id="add-rule-btn">+ Add Rule</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="rule-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Read</th>
+              <th>Write</th>
+              <th>Move</th>
+              <th>Next State</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rule-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROL BUTTONS -->
+  <section class="controls">
+    <button class="ctrl" id="btn-initialize">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      Initialize
+    </button>
+    <button class="ctrl" id="btn-back" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      Back
+    </button>
+    <button class="ctrl" id="btn-step" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      Step
+    </button>
+    <button class="ctrl" id="btn-run" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Run
+    </button>
+  </section>
+
+  <!-- STATUS BAR -->
+  <div id="status-bar" class="status-bar">
+    <span id="status-text">⬡ Ready — Click <strong>Initialize</strong> to begin</span>
+    <span id="step-counter">Step: 0</span>
+  </div>
+
+  <!-- TAPE VISUALIZATION -->
+  <section class="card" id="tape-panel">
+    <div class="card-title"><span class="step-num">02</span> Tape Visualization</div>
+    <div class="tape-viewport">
+      <div class="head-arrow">▼</div>
+      <div class="tape-track" id="tape-track"></div>
+    </div>
+    <div class="tape-legend">
+      <span class="legend-item"><span class="legend-box active-cell"></span> Head Position</span>
+      <span class="legend-item"><span class="legend-box written-cell"></span> Modified Cell</span>
+    </div>
+  </section>
+
+  <!-- TRANSITION TABLE -->
+  <section class="card" id="table-panel">
+    <div class="card-title"><span class="step-num">03</span> State Transition Table</div>
+    <div class="table-wrap" id="transition-table-wrap">
+      <p class="placeholder-msg">Initialize the machine to see the transition table.</p>
+    </div>
+  </section>
+
+  <!-- TRANSITION DIAGRAM -->
+  <section class="card" id="diagram-panel">
+    <div class="card-title"><span class="step-num">04</span> State Transition Diagram</div>
+    <div class="diagram-wrap">
+      <svg id="diagram-svg" width="100%" height="420"></svg>
+    </div>
+    <p class="placeholder-msg" id="diagram-placeholder">Initialize the machine to render the diagram.</p>
+  </section>
+
+</main>
+
+<footer>
+  <span>Turing Machine Simulator · Theory of Computation Project</span>
+</footer>
+
+<script src="tm.js"></script>
+</body>
+</html>
